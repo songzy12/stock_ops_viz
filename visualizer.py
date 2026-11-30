@@ -71,7 +71,7 @@ def plot_from_csv(csv_path, op_dates=None, output_dir="output"):
                 if df.index.min() != df.index.max() else None
             ),
             range=(
-                [max(df.index.min(), df.index.max() - pd.DateOffset(years=8)), df.index.max()]
+                [max(df.index.min(), df.index.max() - pd.DateOffset(years=4)), df.index.max()]
                 if df.index.min() != df.index.max() else None
             ),
             rangeselector=dict(buttons=[

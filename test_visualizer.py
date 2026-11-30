@@ -50,7 +50,7 @@ class InteractiveChartTests(unittest.TestCase):
             self.assertEqual(figure.layout.xaxis.autorangeoptions.clipmax, pd.Timestamp("2023-01-13"))
             self.assertEqual(
                 list(figure.layout.xaxis.range),
-                [pd.Timestamp("2015-01-13"), pd.Timestamp("2023-01-13")]
+                [pd.Timestamp("2019-01-13"), pd.Timestamp("2023-01-13")]
             )
             self.assertTrue(figure.layout.xaxis.showspikes)
             self.assertEqual(figure.layout.xaxis.spikemode, "across")
