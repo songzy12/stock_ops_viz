@@ -1,6 +1,5 @@
 import argparse
 import pandas as pd
-import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 import os
 from pathlib import Path
@@ -25,7 +24,7 @@ def find_valid_ops(df, op_dates):
     return valid_ops
 
 
-def plot_from_csv(csv_path, op_dates=None, start_date="2022-07-22", output_dir="output"):
+def plot_from_csv(csv_path, op_dates=None, output_dir="output"):
     """Load stock data from CSV and visualize with optional operation dates."""
     if not os.path.exists(csv_path):
         raise FileNotFoundError(f"Input file not found: {csv_path}")
@@ -93,45 +92,13 @@ def plot_from_csv(csv_path, op_dates=None, start_date="2022-07-22", output_dir="
     )
     print(f"Interactive chart saved to {output_html}")
 
-    # The start date applies only to the JPG.
-    if start_date:
-        filtered_df = df[df.index >= pd.to_datetime(start_date)]
-        if filtered_df.empty:
-            print(f"Warning: No data available after {start_date}")
-            return
-    else:
-        filtered_df = df
-
-    valid_ops = all_ops if len(filtered_df) == len(df) else find_valid_ops(filtered_df, op_dates)
-    plt.figure(figsize=(12, 6))
-    plt.plot(filtered_df.index, filtered_df['Close'], label='Close Price', color='blue', alpha=0.6)
-
-    if valid_ops:
-        op_x, op_y, labels = zip(*valid_ops)
-        plt.scatter(op_x, op_y, color='red', s=10, label='Operations', zorder=5)
-
-    plt.title(f"{ticker} Stock Price Visualization")
-    plt.xlabel("Date")
-    plt.ylabel("Price (USD)")
-    plt.legend()
-    plt.grid(True, linestyle='--', alpha=0.7)
-    plt.tight_layout()
-    
-    chart_name = os.path.basename(csv_path).replace(
-        '.csv', f'_chart_{start_date}.jpg')
-    output_image = os.path.join(output_dir, chart_name)
-    plt.savefig(output_image)
-    print(f"Chart saved to {output_image}")
-    plt.close()
 
 def main():
     parser = argparse.ArgumentParser(description="Visualize stock data from a local CSV file.")
     parser.add_argument("--input", type=str, required=True, help="Path to the stock data CSV file")
     parser.add_argument("--ops", type=str, help="Path to a text file containing operation dates (one per line) or comma-separated dates.")
-    parser.add_argument("--start", type=str, default="2019-07-15",
-                        help="Start date for the JPG (YYYY-MM-DD), default: 2019-07-15")
     parser.add_argument("--outdir", type=str, default="output",
-                        help="Directory to save the output chart (default: output)")
+                        help="Directory to save the HTML chart (default: output)")
 
     args = parser.parse_args()
     
@@ -146,7 +113,7 @@ def main():
                 # Fallback to comma-separated list
                 op_dates = args.ops.split(',')
         
-        plot_from_csv(args.input, op_dates, args.start, args.outdir)
+        plot_from_csv(args.input, op_dates, args.outdir)
     except Exception as e:
         print(f"Error: {e}")
 

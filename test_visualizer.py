@@ -21,7 +21,7 @@ class InteractiveChartTests(unittest.TestCase):
             with patch("plotly.graph_objects.Figure.write_html", autospec=True) as write_html:
                 plot_from_csv(
                     csv_path, ["2023-01-08", "2022-07-15", "2025-01-01"],
-                    "2023-01-01", directory
+                    directory
                 )
 
             figure, html_path = write_html.call_args.args
@@ -39,7 +39,6 @@ class InteractiveChartTests(unittest.TestCase):
                 (Path(__file__).resolve().parent / "assets" / "chart_interactions.js")
                 .read_text(encoding="utf-8"),
             )
-            self.assertTrue(os.path.isfile(os.path.join(directory, "TEST_data_chart_2023-01-01.jpg")))
             buttons = figure.layout.xaxis.rangeselector.buttons
             self.assertEqual(
                 [button.label for button in buttons],
@@ -59,18 +58,18 @@ class InteractiveChartTests(unittest.TestCase):
             self.assertEqual(figure.layout.xaxis.spikedash, "dot")
             self.assertEqual(figure.layout.xaxis.spikethickness, 1)
 
-    def test_html_is_generated_when_no_data_matches_jpg_start(self):
+    def test_single_point_chart_has_no_initial_x_range(self):
         with tempfile.TemporaryDirectory() as directory:
             csv_path = os.path.join(directory, "TEST_data.csv")
             pd.DataFrame({"Date": ["2023-01-13"], "Close": [120]}).to_csv(
                 csv_path, index=False
             )
             with patch("plotly.graph_objects.Figure.write_html", autospec=True) as write_html:
-                plot_from_csv(csv_path, start_date="2025-01-01", output_dir=directory)
+                plot_from_csv(csv_path, output_dir=directory)
 
-            self.assertEqual(list(write_html.call_args.args[0].data[0].y), [120])
-            self.assertIsNone(write_html.call_args.args[0].layout.xaxis.range)
-            self.assertFalse(os.path.exists(os.path.join(directory, "TEST_data_chart_2025-01-01.jpg")))
+            figure = write_html.call_args.args[0]
+            self.assertEqual(list(figure.data[0].y), [120])
+            self.assertIsNone(figure.layout.xaxis.range)
 
     def test_chart_without_operations_has_only_price_trace(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -79,7 +78,7 @@ class InteractiveChartTests(unittest.TestCase):
                 csv_path, index=False
             )
             with patch("plotly.graph_objects.Figure.write_html", autospec=True) as write_html:
-                plot_from_csv(csv_path, start_date="2023-01-01", output_dir=directory)
+                plot_from_csv(csv_path, output_dir=directory)
 
             figure = write_html.call_args.args[0]
             self.assertEqual(len(figure.data), 1)
