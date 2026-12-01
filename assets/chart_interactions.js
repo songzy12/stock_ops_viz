@@ -14,7 +14,7 @@ intervalInput.dir = 'ltr';
 intervalInput.inputMode = 'numeric';
 intervalInput.placeholder = '1';
 intervalInput.setAttribute('aria-label', 'Years to display');
-intervalInput.style.cssText = 'width:26px;padding:3px;box-sizing:border-box;text-align:right;';
+intervalInput.style.cssText = 'width:26px;padding:3px;box-sizing:border-box;text-align:right;height:20px;line-height:20px;vertical-align:middle;';
 
 const intervalUnit = document.createElement('span');
 intervalUnit.textContent = 'years';
@@ -42,8 +42,9 @@ function positionIntervalForm() {
 }
 
 function applyYearInterval() {
-    const years = Number(intervalInput.value.trim());
-    if (!/^\d+$/.test(intervalInput.value.trim()) ||
+    const inputValue = intervalInput.value.trim() || intervalInput.placeholder;
+    const years = Number(inputValue);
+    if (!/^\d+$/.test(inputValue) ||
         !Number.isSafeInteger(years) || years < 1) {
         intervalInput.setAttribute('aria-invalid', 'true');
         intervalStatus.textContent = 'Enter a whole number above 0.';
