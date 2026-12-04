@@ -77,6 +77,7 @@ def plot_from_csv(csv_path, op_dates=None, output_dir="output"):
             rangeselector=dict(buttons=[
                 dict(count=7, label="7 years", step="year", stepmode="backward"),
                 dict(count=4, label="4 years", step="year", stepmode="backward"),
+                dict(count=3, label="3 years", step="year", stepmode="backward"),
                 dict(count=2, label="2 years", step="year", stepmode="backward"),
                 dict(count=1, label="1 year", step="year", stepmode="backward"),
             ]),

@@ -29,11 +29,14 @@ chartWrapper.insertBefore(intervalForm, chart);
 
 function positionIntervalForm() {
     const selector = chart.querySelector('.rangeselector');
-    if (!selector) return;
+    const bglayer = chart.querySelector('.bglayer');
+    if (!selector || !bglayer) return;
 
-    const selectorBounds = selector.getBoundingClientRect();
+    const bglayerBounds = bglayer.getBoundingClientRect();
     const wrapperBounds = chartWrapper.getBoundingClientRect();
-    intervalForm.style.left = `${selectorBounds.right - wrapperBounds.left + 8}px`;
+    const selectorBounds = selector.getBoundingClientRect();
+    
+    intervalForm.style.left = `${bglayerBounds.right - wrapperBounds.left - intervalForm.offsetWidth - 8}px`;
     intervalForm.style.top = `${Math.max(
         0, selectorBounds.top - wrapperBounds.top +
     (selectorBounds.height - intervalForm.offsetHeight) / 2
